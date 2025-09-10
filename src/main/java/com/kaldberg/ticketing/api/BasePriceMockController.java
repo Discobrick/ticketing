@@ -30,5 +30,6 @@ public class BasePriceMockController {
         return new BasePriceDto(CURRENCY_EUR, route, price);
     }
 
-    public record BasePriceDto(String currency, String route, BigDecimal basePrice) {}
+    public record BasePriceDto(String currency, String route, BigDecimal basePrice) {
+    }
 }

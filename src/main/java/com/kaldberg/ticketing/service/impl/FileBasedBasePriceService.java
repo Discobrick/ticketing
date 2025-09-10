@@ -39,7 +39,8 @@ public class FileBasedBasePriceService implements BasePriceService {
             }
             try (InputStream is = resource.getInputStream()) {
                 ObjectMapper mapper = new ObjectMapper();
-                return mapper.readValue(is, new TypeReference<Map<String, BigDecimal>>(){});
+                return mapper.readValue(is, new TypeReference<Map<String, BigDecimal>>() {
+                });
             }
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load base prices", e);

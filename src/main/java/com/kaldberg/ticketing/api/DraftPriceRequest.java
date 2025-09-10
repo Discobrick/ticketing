@@ -8,5 +8,6 @@ public record DraftPriceRequest(
         String route,
         List<Passenger> passengers
 ) {
-    public record Passenger(PassengerType type, List<String> luggage) {}
+    public record Passenger(PassengerType type, List<String> luggage) {
+    }
 }
