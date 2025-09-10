@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:9010
+@contentType = application/json
+
+### Draft ticket price - Acceptance example
+POST {{baseUrl}}/api/draft-price
+Content-Type: {{contentType}}
+
+{
+  "route": "Vilnius, Lithuania",
+  "passengers": [
+    { "type": "ADULT", "luggage": ["bag-1", "bag-2"] },
+    { "type": "CHILD", "luggage": ["bag-1"] }
+  ]
+}
+
+### Draft ticket price - Adult without luggage
+POST {{baseUrl}}/api/draft-price
+Content-Type: {{contentType}}
+
+{
+  "route": "Vilnius, Lithuania",
+  "passengers": [
+    { "type": "ADULT", "luggage": [] }
+  ]
+}
+
+### Draft ticket price - Unknown route (expect HTTP 400 due to validation mapping)
+POST {{baseUrl}}/api/draft-price
+Content-Type: {{contentType}}
+
+{
+  "route": "Unknown City",
+  "passengers": [
+    { "type": "ADULT", "luggage": [] }
+  ]
+}
+
+### Invalid structure (should return 400)
+POST {{baseUrl}}/api/draft-price
+Content-Type: {{contentType}}
+
+{
+  "route": "Vilnius, Lithuania",
+  "passengers": [
+    { "type": "ADULT", "luggage": 2 }
+  ]
+}
+
+
+### Mock base price - known route
+GET {{baseUrl}}/mock/base-price?route=Vilnius,%20Lithuania
+
+### Mock base price - unknown route (should return 400)
+GET {{baseUrl}}/mock/base-price?route=Unknown%20City
+

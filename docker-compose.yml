@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  ticketing:
+    image: ticketing:latest
+    build: .
+    environment:
+      # Spring Boot reads SERVER_PORT to override server.port
+      - SERVER_PORT=9010
+      # Optional JVM options passed to the container
+      - JAVA_OPTS=${JAVA_OPTS:-}
+    ports:
+      - 9010:9010
+    restart: unless-stopped

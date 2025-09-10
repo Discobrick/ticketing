@@ -1,0 +1,22 @@
+# Build output
+/target
+
+# Maven caches (if you copy the whole repo)
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/jvm.config
+.mvn/
+
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
