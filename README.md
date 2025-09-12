@@ -30,6 +30,12 @@ Testing
 - Integration tests exercise REST endpoint for both success and malformed payloads (expecting HTTP 400 on errors).
 - Testcontainers: Not required for this assignment since there are no external services/databases. Can be added later if external deps are introduced.
 
+### Manual API Testing with draft-price.http
+
+You can use the draft-price.http file (located in the project root) to manually test the Ticketing API endpoints. This file contains ready-to-run HTTP requests for common scenarios, including:
+Draft ticket price calculation (valid and invalid payloads)
+Mock base price retrieval (valid and unknown routes)
+
 
 ### Mock Base Price API
 
