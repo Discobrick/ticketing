@@ -4,10 +4,11 @@ import com.kaldberg.ticketing.api.DraftPriceRequest;
 import com.kaldberg.ticketing.api.DraftPriceResponse;
 import com.kaldberg.ticketing.model.PassengerType;
 import org.springframework.stereotype.Service;
+import org.springframework.cache.annotation.Cacheable;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class DraftPriceCalculator {
         this.taxRateService = taxRateService;
     }
 
+    @Cacheable("draftPrice")
     public DraftPriceResponse calculate(DraftPriceRequest request) {
         if (request == null || request.route() == null || request.route().isBlank()) {
             throw new IllegalArgumentException("Route must be provided");
@@ -35,8 +37,9 @@ public class DraftPriceCalculator {
         }
 
         BigDecimal basePrice = basePriceService.getBasePrice(request.route());
-        LocalDate purchaseDate = LocalDate.now();
-        List<DraftPriceResponse.TaxRateDto> taxRates = taxRateService.getTaxRates(purchaseDate);
+        
+        OffsetDateTime purchaseDateTime = OffsetDateTime.now();
+        List<DraftPriceResponse.TaxRateDto> taxRates = taxRateService.getTaxRates(purchaseDateTime);
 
         BigDecimal taxRateSum = taxRates.stream()
                 .map(DraftPriceResponse.TaxRateDto::rate)
@@ -95,7 +98,7 @@ public class DraftPriceCalculator {
         return new DraftPriceResponse(
                 CURRENCY_EUR,
                 request.route(),
-                purchaseDate,
+                purchaseDateTime,
                 basePrice.setScale(2, ROUNDING),
                 taxRates,
                 items,

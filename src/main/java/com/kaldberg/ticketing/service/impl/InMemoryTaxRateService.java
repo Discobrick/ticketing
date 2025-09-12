@@ -5,13 +5,13 @@ import com.kaldberg.ticketing.service.TaxRateService;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Service
 public class InMemoryTaxRateService implements TaxRateService {
     @Override
-    public List<DraftPriceResponse.TaxRateDto> getTaxRates(LocalDate date) {
+    public List<DraftPriceResponse.TaxRateDto> getTaxRates(OffsetDateTime dateTime) {
         // Default VAT 21%
         return List.of(new DraftPriceResponse.TaxRateDto("VAT", BigDecimal.valueOf(21)));
     }

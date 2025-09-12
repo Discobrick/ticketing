@@ -69,17 +69,4 @@ Build and run with Docker (default port 9010):
 
 Configure ports via docker-compose.yml (environment and mapping):
 
-- Container port (Spring Boot): SERVER_PORT (default 9010)
-- Host port: HOST_PORT (default 9010)
-
-Examples:
-
-- Change only host port (map host 8080 -> container 9010):
-  HOST_PORT=8080 docker compose up -d
-  # App will be available at http://localhost:8080
-
-- Change container/server port and host port:
-  SERVER_PORT=9090 HOST_PORT=9090 docker compose up -d
-  # App will be available at http://localhost:9090
-
 You can also pass JVM options via JAVA_OPTS env var (e.g., "-Xms256m -Xmx512m").

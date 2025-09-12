@@ -1,13 +1,13 @@
 package com.kaldberg.ticketing.api;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public record DraftPriceResponse(
         String currency,
         String route,
-        LocalDate purchaseDate,
+        OffsetDateTime purchaseDate,
         BigDecimal basePrice,
         List<TaxRateDto> taxRates,
         List<ItemBreakdown> items,
